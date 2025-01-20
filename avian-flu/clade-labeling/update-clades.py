@@ -85,7 +85,7 @@ separate_new_strains(new_strains, sequences, new_strains_fasta)
 
 
 """run label and reformat the output"""
-os.system('{label} -D {new_strains_fasta} {label_output} H5v2015'.format(label=label, new_strains_fasta=new_strains_fasta, label_output=label_output))
+os.system('{label} -D {new_strains_fasta} {label_output} H5v2023'.format(label=label, new_strains_fasta=new_strains_fasta, label_output=label_output))
 #os.system('python clade-labeling/check-LABEL-annotations.py --label_output {label_output}_final.txt --output {new_clades_file}'.format(new_clades_file=new_clades_file, label_output=label_output))
 os.system('cat {label_output}_final.txt | grep -v "VIRUS STRAIN" | sed -r \'s/^\s+//\'  | sed -r \'s/\s+/\t/\' > {new_clades_file}'.format(label_output=label_output, new_clades_file=new_clades_file))
 
